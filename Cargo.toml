@@ -1,0 +1,58 @@
+[package]
+name = "laravel-laratrust"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Özkan Özcan"]
+description = "OzSuite: roles, permissions and teams for Laravel Rust, a counterpart of santigarcor/laratrust: wildcard checks, requireAll, cache, events, middleware, seeder"
+repository = "https://github.com/ozkanozcan/laravel-laratrust-rust"
+documentation = "https://docs.rs/laravel-laratrust"
+readme = "README.md"
+keywords = ["laravel", "roles", "permissions", "authorization", "ozsuite"]
+categories = ["web-programming", "authentication"]
+include = [
+    "src/**",
+    "examples/**",
+    "tests/**",
+    "database/**",
+    "build.rs",
+    "Cargo.toml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+]
+
+[features]
+default = ["laravel", "sqlite"]
+# The Laravel Rust integration: config section, provider, migration, database store, cache, events, middleware,
+# commands and view sharing. It needs a database backend on `laravel-rust`: pick one of the three features below, or
+# enable a backend on `laravel-rust` yourself.
+laravel = ["dep:laravel-rust", "dep:tracing", "laravel-rust/database"]
+# SQLite backend (on by default).
+sqlite = ["laravel", "laravel-rust/database-sqlite"]
+# PostgreSQL backend: `default-features = false, features = ["laravel", "postgres"]` builds without SQLite.
+postgres = ["laravel", "laravel-rust/database-postgres"]
+# MySQL backend.
+mysql = ["laravel", "laravel-rust/database-mysql"]
+
+[dependencies]
+laravel-rust = { version = "0.1", default-features = false, optional = true }
+indexmap = { version = "2", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tracing = { version = "0.1", optional = true }
+
+[dev-dependencies]
+# The tests run against the framework's in-memory SQLite whichever backend the crate is built for.
+laravel-rust = { version = "0.1", default-features = false, features = ["database-sqlite", "minijinja"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+
+[[example]]
+name = "plain"
+
+[[example]]
+name = "app"
+required-features = ["laravel"]

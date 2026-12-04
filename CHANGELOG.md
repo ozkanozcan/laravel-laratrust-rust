@@ -1,0 +1,27 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
+[Semantic Versioning](https://semver.org/) (0.x releases may change the API between minor versions).
+
+## [0.1.0] - 2026-12-04
+
+### Added
+
+- The framework-independent core: `Laratrust` engine, `Store` trait, `MemoryStore`, `Settings`.
+- Checks: `has_role`, `has_permission`, `is_able_to`, `is_not_able_to`, `doesnt_have_permission`, `ability` (with a
+  per-name report), `require_all`, `a|b` strings, wildcard permissions (`posts.*`), `roles`, `all_permissions`,
+  `all_teams`.
+- Assignments: `add_role(s)`, `remove_role(s)`, `sync_roles`, `sync_roles_without_detaching`, `give_permission(s)`,
+  `remove_permission(s)`, `sync_permissions`, `sync_permissions_without_detaching`, and the same on roles.
+- Teams with `strict_check`; a team name that does not exist matches nothing.
+- Cache of roles and permissions with expiry and invalidation; per-handle memoization.
+- Events: `RoleAdded`, `RoleRemoved`, `RoleSynced`, `PermissionAdded`, `PermissionRemoved`, `PermissionSynced`.
+- Query scopes as key lists: `users_with_role`, `users_with_permission`, `users_without_roles`,
+  `users_without_permissions`.
+- Seeder (`SeederConfig`, `Laratrust::seed`) and middleware parameter parsing (`Requirement`).
+- The `laravel` feature: `LaratrustConfig`, `LaratrustServiceProvider`, config driven migration, `DbStore` (SQLite,
+  PostgreSQL, MySQL), `LaratrustMiddleware` (role, permission, ability; abort or redirect), `ShareAuthorization` for
+  views, `can`/`authorize` gate helpers and the `laratrust:seeder`, `laratrust:role`, `laratrust:permission`,
+  `laratrust:team`, `laratrust:add-role` and `laratrust:list` commands.
+- NOTICE with the `santigarcor/laratrust` copyright and license text.
