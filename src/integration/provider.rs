@@ -22,13 +22,15 @@ use crate::laratrust::Laratrust;
 #[derive(Debug, Clone, Copy, Default)]
 pub struct LaratrustServiceProvider;
 
+::laravel::db::migrations!(fn migrations = "database/migrations");
+
 impl ServiceProvider for LaratrustServiceProvider {
     fn config(&self, config: &mut Config, env: &Env) {
         config.discover(env!("CARGO_CRATE_NAME"), env);
     }
 
     fn register(&self, app: &mut Registrar) {
-        app.migrations().add(::laravel::db::migrations!("database/migrations"));
+        app.migrations().add(migrations());
 
         app.singleton(async |app| {
             let settings = app.config().section::<LaratrustConfig>().settings();

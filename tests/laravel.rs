@@ -39,13 +39,15 @@ async fn ok() -> &'static str {
     "ok"
 }
 
+laravel::db::migrations!(fn test_migrations = "tests/migrations");
+
 fn configure() -> ApplicationBuilder {
     Application::configure()
         .for_testing(env!("CARGO_MANIFEST_DIR"))
         .with_providers(|providers| {
             providers.add(LaratrustServiceProvider);
         })
-        .with_migrations(laravel::db::migrations!("tests/migrations"))
+        .with_migrations(test_migrations())
         .with_config(|config, _| {
             let mut connection = ConnectionConfig::new("sqlite::memory:");
             connection.max_connections = 1;
