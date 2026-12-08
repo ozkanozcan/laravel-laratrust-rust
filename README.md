@@ -6,7 +6,7 @@ The Laravel Rust counterpart of [santigarcor/laratrust](https://github.com/santi
 Garcia and contributors, MIT licensed): roles, permissions and teams, with the same checks, table layout and option
 names. The core works without the framework.
 
-> **Beta notice.** Laravel Rust (`laravel-rust` 0.2.x) is pre-1.0 and its API may change. All framework code lives in
+> **Beta notice.** Laravel Rust (`laravel-rust` 0.3.x) is pre-1.0 and its API may change. All framework code lives in
 > the `integration` module behind the `laravel` feature.
 
 ## Installation

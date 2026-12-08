@@ -1,9 +1,9 @@
-use laravel::db::AnyTransaction;
+use laravel::db::Transaction;
 use crate::integration::LaratrustConfig;
 
 /// Creates the six Laratrust tables with the table and column names (and the teams switch) of the `laratrust` config
 /// section, like the migration `php artisan laratrust:migration` writes for the PHP package.
-pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
+pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
     let settings = laravel::config().section::<LaratrustConfig>().settings();
     settings
         .validate()
